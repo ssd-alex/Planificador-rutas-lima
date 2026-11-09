@@ -140,7 +140,7 @@ int algoritmos_dijkstra_monticulo(const GrafoLista* g, int origen, int destino, 
     insertarMonticulo(pq, origen, origen, 0);
 
     while (!estaVacioMonticulo(pq)) {
-        Arista minArista = extraerMinimo(pq);
+        ArcoMST minArista = extraerMinimo(pq);
         int u = minArista.destino;
         
         if (visitados[u]) continue;

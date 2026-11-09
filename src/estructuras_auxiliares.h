@@ -1,7 +1,6 @@
 #ifndef ESTRUCTURAS_AUXILIARES_H
 #define ESTRUCTURAS_AUXILIARES_H
 
-#include "grafo.h" // Se asume que aquí tu compañero definió la struct Arista
 
 // --- PILA ---
 struct NodoPila {
@@ -13,7 +12,7 @@ struct Pila {
 };
 Pila* crearPila();
 void push(Pila* p, int dato);
-int pop(Pila* p);
+int pop(Pila* p);                 // devuelve -1 si la pila esta vacia
 bool estaVaciaPila(Pila* p);
 void destruirPila(Pila* p);
 
@@ -28,19 +27,26 @@ struct Cola {
 };
 Cola* crearCola();
 void encolar(Cola* c, int dato);
-int desencolar(Cola* c);
+int desencolar(Cola* c);          // devuelve -1 si la cola esta vacia
 bool estaVaciaCola(Cola* c);
 void destruirCola(Cola* c);
 
-// --- MONTÍCULO MÍNIMO (MIN-HEAP) ---
+// --- MONTICULO MINIMO (MIN-HEAP) ---
+// ArcoMST: elemento del monticulo. Para Kruskal y Prim es una arista (origen, destino, peso).
+// Para Dijkstra se puede usar destino = vertice y peso = distancia.
+struct ArcoMST {
+    int origen;
+    int destino;
+    int peso;
+};
 struct Monticulo {
-    Arista* arreglo;
+    ArcoMST* arreglo;
     int capacidad;
     int tamano;
 };
 Monticulo* crearMonticulo(int capacidad);
 void insertarMonticulo(Monticulo* m, int origen, int destino, int peso);
-Arista extraerMinimo(Monticulo* m);
+ArcoMST extraerMinimo(Monticulo* m);   // devuelve {-1,-1,-1} si esta vacio
 bool estaVacioMonticulo(Monticulo* m);
 void destruirMonticulo(Monticulo* m);
 
@@ -51,8 +57,8 @@ struct UnionFind {
     int n;
 };
 UnionFind* crearUnionFind(int n);
-int find(UnionFind* uf, int i); // Incluye compresión de caminos
-void unir(UnionFind* uf, int i, int j);
+int find(UnionFind* uf, int i);        // incluye compresion de caminos
+void unir(UnionFind* uf, int i, int j); // union por rango
 void destruirUnionFind(UnionFind* uf);
 
 #endif

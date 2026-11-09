@@ -5,7 +5,7 @@
 #include "estructuras_auxiliares.h"
 
 // Aquí solo avisamos que estas funciones existen
-int prim(Grafo* g, int inicio);
-int kruskal(Grafo* g);
+int prim(GrafoLista* g, int inicio);
+int kruskal(GrafoLista* g);
 
 #endif

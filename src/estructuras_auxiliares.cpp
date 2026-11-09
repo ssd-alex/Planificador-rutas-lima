@@ -64,11 +64,11 @@ Monticulo* crearMonticulo(int capacidad) {
     Monticulo* m = new Monticulo;
     m->capacidad = capacidad;
     m->tamano = 0;
-    m->arreglo = new Arista[capacidad];
+    m->arreglo = new ArcoMST[capacidad];
     return m;
 }
-void intercambiar(Arista* a, Arista* b) {
-    Arista temp = *a;
+void intercambiar(ArcoMST* a, ArcoMST* b) {
+    ArcoMST temp = *a;
     *a = *b;
     *b = temp;
 }
@@ -93,13 +93,13 @@ void minHeapify(Monticulo* m, int i) {
         minHeapify(m, menor);
     }
 }
-Arista extraerMinimo(Monticulo* m) {
+ArcoMST extraerMinimo(Monticulo* m) {
     if (m->tamano <= 0) return {-1, -1, -1};
     if (m->tamano == 1) {
         m->tamano--;
         return m->arreglo[0];
     }
-    Arista raiz = m->arreglo[0];
+    ArcoMST raiz = m->arreglo[0];
     m->arreglo[0] = m->arreglo[m->tamano - 1];
     m->tamano--;
     minHeapify(m, 0);

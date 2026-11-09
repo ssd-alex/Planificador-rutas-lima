@@ -1,66 +1,68 @@
 #include "algoritmos_mst.h"
 
-// Código de Prim
-int prim(Grafo* g, int inicio) {
-    int n = g->num_vertices;
-    bool* visitado = new bool[n]{false};
-    Monticulo* pq = crearMonticulo(g->num_aristas * 2); 
+// ---------------------------------------------------------------- Prim
+// Usa el monticulo minimo para elegir siempre la arista mas barata que sale del
+// conjunto ya visitado. Complejidad: O(E log E) = O(E log V).
+int prim(GrafoLista* g, int inicio) {
+    int n = lista_numVertices(g);
+    if (inicio < 0 || inicio >= n) return -1;
+
+    bool* visitado = new bool[n]();                       // todo en false
+    // cada arista dirigida entra a lo sumo una vez: capacidad 2*m
+    int capacidad = 2 * lista_numAristas(g);
+    if (capacidad < 1) capacidad = 1;
+    Monticulo* pq = crearMonticulo(capacidad);
     int mst_costo = 0;
 
-    NodoLista* actual = g->listas[inicio].cabeza;
-    while(actual != nullptr) {
-        insertarMonticulo(pq, inicio, actual->destino, actual->peso);
-        actual = actual->siguiente;
-    }
     visitado[inicio] = true;
+    for (const Arista* a = lista_vecinos(g, inicio); a; a = a->sig)
+        insertarMonticulo(pq, inicio, a->destino, a->peso);
 
     while (!estaVacioMonticulo(pq)) {
-        Arista a = extraerMinimo(pq);
-        
-        if (visitado[a.destino]) continue;
+        ArcoMST e = extraerMinimo(pq);
 
-        mst_costo += a.peso;
-        visitado[a.destino] = true;
+        if (visitado[e.destino]) continue;                // evitaria un ciclo
 
-        actual = g->listas[a.destino].cabeza;
-        while(actual != nullptr) {
-            if (!visitado[actual->destino]) {
-                insertarMonticulo(pq, a.destino, actual->destino, actual->peso);
-            }
-            actual = actual->siguiente;
-        }
+        mst_costo += e.peso;
+        visitado[e.destino] = true;
+
+        for (const Arista* a = lista_vecinos(g, e.destino); a; a = a->sig)
+            if (!visitado[a->destino])
+                insertarMonticulo(pq, e.destino, a->destino, a->peso);
     }
-    
+
     destruirMonticulo(pq);
     delete[] visitado;
-    
     return mst_costo;
 }
 
-// Código de Kruskal
-int kruskal(Grafo* g) {
+// ------------------------------------------------------------- Kruskal
+// Ordena las aristas con el monticulo y las une con union-find si no forman ciclo.
+// Complejidad: O(E log E) = O(E log V).
+int kruskal(GrafoLista* g) {
+    int n = lista_numVertices(g);
+    int m = lista_numAristas(g);
     int mst_costo = 0;
-    int m = g->num_aristas;
-    int n = g->num_vertices;
-    
-    Arista* aristas = obtenerYOrdenarAristas(g); 
+
+    int capacidad = (m < 1) ? 1 : m;
+    Monticulo* pq = crearMonticulo(capacidad);
+    // cada arista no dirigida se inserta una sola vez (u < destino)
+    for (int u = 0; u < n; u++)
+        for (const Arista* a = lista_vecinos(g, u); a; a = a->sig)
+            if (u < a->destino) insertarMonticulo(pq, u, a->destino, a->peso);
+
     UnionFind* uf = crearUnionFind(n);
-
     int aristas_agregadas = 0;
-    for (int i = 0; i < m && aristas_agregadas < n - 1; i++) {
-        int u = aristas[i].origen;
-        int v = aristas[i].destino;
-        int peso = aristas[i].peso;
-
-        if (find(uf, u) != find(uf, v)) {
-            unir(uf, u, v);
-            mst_costo += peso;
+    while (!estaVacioMonticulo(pq) && aristas_agregadas < n - 1) {
+        ArcoMST e = extraerMinimo(pq);
+        if (find(uf, e.origen) != find(uf, e.destino)) {
+            unir(uf, e.origen, e.destino);
+            mst_costo += e.peso;
             aristas_agregadas++;
         }
     }
-    
+
     destruirUnionFind(uf);
-    delete[] aristas;
-    
+    destruirMonticulo(pq);
     return mst_costo;
 }
