@@ -29,13 +29,19 @@ void test_monticulo() {
     insertarMonticulo(m, 0, 1, 50);
     insertarMonticulo(m, 1, 2, 10);
     insertarMonticulo(m, 2, 3, 30);
-    
-    Arista min1 = extraerMinimo(m);
+
+    ArcoMST min1 = extraerMinimo(m);
     assert(min1.peso == 10); // El menor debe salir primero
-    
-    Arista min2 = extraerMinimo(m);
+    assert(min1.origen == 1 && min1.destino == 2);
+
+    ArcoMST min2 = extraerMinimo(m);
     assert(min2.peso == 30);
-    
+
+    ArcoMST min3 = extraerMinimo(m);
+    assert(min3.peso == 50);
+    assert(estaVacioMonticulo(m) == true);
+    assert(extraerMinimo(m).peso == -1); // vacio: devuelve {-1,-1,-1}
+
     destruirMonticulo(m);
     std::cout << "Monticulo: OK\n";
 }
@@ -44,14 +50,14 @@ void test_unionfind() {
     UnionFind* uf = crearUnionFind(5);
     unir(uf, 0, 1);
     unir(uf, 2, 3);
-    
+
     assert(find(uf, 0) == find(uf, 1));
     assert(find(uf, 2) == find(uf, 3));
     assert(find(uf, 0) != find(uf, 2));
-    
+
     unir(uf, 1, 2); // Une los dos grupos
     assert(find(uf, 0) == find(uf, 3));
-    
+
     destruirUnionFind(uf);
     std::cout << "Union-Find: OK\n";
 }

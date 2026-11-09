@@ -1,12 +1,32 @@
+# Makefile -- Planificador de rutas de Lima
+#   make        compila la aplicacion (rutas.exe)
+#   make test   compila y ejecuta las pruebas del grafo y de las estructuras
+#   make clean  borra lo compilado
+# Ejecutar siempre desde la raiz del repositorio (los datos se leen de datos/).
+
 CXX      = g++
 CXXFLAGS = -std=c++11 -Wall -Wextra -g
-SRC      = src/grafo_lista.cpp src/grafo_matriz.cpp src/cargador.cpp
 
-test_grafo: tests/test_grafo.cpp $(SRC) src/grafo.h
-	$(CXX) $(CXXFLAGS) tests/test_grafo.cpp $(SRC) -o test_grafo
+APP_SRC  = $(wildcard src/*.cpp)
+GRAFO_SRC = src/grafo_lista.cpp src/grafo_matriz.cpp src/cargador.cpp
+HEADERS  = $(wildcard src/*.h)
 
-test: test_grafo
-	./test_grafo
+all: rutas.exe
+
+rutas.exe: $(APP_SRC) $(HEADERS)
+	$(CXX) $(CXXFLAGS) $(APP_SRC) -o rutas.exe
+
+test_grafo.exe: tests/test_grafo.cpp $(GRAFO_SRC) $(HEADERS)
+	$(CXX) $(CXXFLAGS) tests/test_grafo.cpp $(GRAFO_SRC) -o test_grafo.exe
+
+test_estructuras.exe: tests/test_estructuras.cpp src/estructuras_auxiliares.cpp $(HEADERS)
+	$(CXX) $(CXXFLAGS) tests/test_estructuras.cpp src/estructuras_auxiliares.cpp -o test_estructuras.exe
+
+test: test_grafo.exe test_estructuras.exe
+	./test_grafo.exe
+	./test_estructuras.exe
 
 clean:
-	rm -f test_grafo *.o
+	rm -f rutas.exe test_grafo.exe test_estructuras.exe *.o
+
+.PHONY: all test clean
