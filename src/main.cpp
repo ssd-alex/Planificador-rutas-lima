@@ -4,6 +4,7 @@
 #include "grafo.h"
 #include "estructuras_auxiliares.h"
 #include "algoritmos.h"
+#include "warshall.h"
 #include "algoritmos_mst.h"
 #include <cstdio>
 #include <cstring>
@@ -186,6 +187,30 @@ static void opcionAbrir(GrafoLista* g, GrafoMatriz* m) {
     }
 }
 
+// Lista todos los vertices (estaciones) con su numero, nombre, linea y cantidad de conexiones.
+// Warshall sobre la matriz: dice si hay camino entre dos estaciones y cuantos pares no se conectan.
+static void opcionAlcanzabilidad(const GrafoLista* g, const GrafoMatriz* m) {
+    int o = elegirEstacion(g, "Origen");   if (o < 0) return;
+    int d = elegirEstacion(g, "Destino");  if (d < 0) return;
+    MatrizCaminos* c = caminos_crear(m);
+    caminos_warshall(c);
+    std::printf("%s hay camino entre las dos estaciones.\n", caminos_hayCamino(c, o, d) ? "SI" : "NO");
+    std::printf("Pares de estaciones sin camino (Warshall): %d%s\n", caminos_paresSinCamino(c),
+                caminos_paresSinCamino(c) == 0 ? " (red conexa)" : "");
+    caminos_destruir(c);
+}
+
+static void opcionListar(const GrafoLista* g) {
+    int n = lista_numVertices(g);
+    std::printf("\n%-4s %-24s %-14s %s\n", "ID", "ESTACION", "LINEA", "CONEXIONES");
+    for (int i = 0; i < n; i++) {
+        int grado = 0;
+        for (const Arista* a = lista_vecinos(g, i); a; a = a->sig) grado++;
+        std::printf("%-4d %-24s %-14s %d\n", i, lista_vertice(g, i).nombre, lista_vertice(g, i).linea, grado);
+    }
+    std::printf("Total: %d estaciones, %d conexiones.\n", n, lista_numAristas(g));
+}
+
 // ------------------------------------------------------------------ main
 int main(int argc, char** argv) {
     const char* rEst = (argc > 2) ? argv[1] : "datos/estaciones.csv";
@@ -207,6 +232,8 @@ int main(int argc, char** argv) {
                     " 5. Cerrar una conexion\n"
                     " 6. Abrir (agregar) una conexion\n"
                     " 7. Recargar la red original\n"
+                    " 8. Ver todas las estaciones\n"
+                    " 9. Hay camino entre dos estaciones? (Warshall)\n"
                     " 0. Salir\n");
         if (!leerLinea("Opcion: ", linea, sizeof linea)) break;
         if (linea[0] == '\0') continue;
@@ -228,6 +255,8 @@ int main(int argc, char** argv) {
                             lista_numVertices(g), lista_numAristas(g));
             }
         }
+        else if (op == 8) opcionListar(g);
+        else if (op == 9) opcionAlcanzabilidad(g, m);
         else if (op == 0) break;
         else std::printf("Opcion no valida.\n");
     }

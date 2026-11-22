@@ -22,11 +22,15 @@ test_grafo.exe: tests/test_grafo.cpp $(GRAFO_SRC) $(HEADERS)
 test_estructuras.exe: tests/test_estructuras.cpp src/estructuras_auxiliares.cpp $(HEADERS)
 	$(CXX) $(CXXFLAGS) tests/test_estructuras.cpp src/estructuras_auxiliares.cpp -o test_estructuras.exe
 
-test: test_grafo.exe test_estructuras.exe
+test_warshall.exe: tests/test_warshall.cpp $(GRAFO_SRC) src/warshall.cpp src/algoritmos.cpp src/estructuras_auxiliares.cpp $(HEADERS)
+	$(CXX) $(CXXFLAGS) tests/test_warshall.cpp $(GRAFO_SRC) src/warshall.cpp src/algoritmos.cpp src/estructuras_auxiliares.cpp -o test_warshall.exe
+
+test: test_grafo.exe test_estructuras.exe test_warshall.exe
 	./test_grafo.exe
 	./test_estructuras.exe
+	./test_warshall.exe
 
 clean:
-	rm -f rutas.exe test_grafo.exe test_estructuras.exe *.o
+	rm -f rutas.exe test_grafo.exe test_estructuras.exe test_warshall.exe *.o
 
 .PHONY: all test clean
