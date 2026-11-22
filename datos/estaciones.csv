@@ -67,3 +67,15 @@ id,nombre,linea
 65,San Martin,Linea 1
 66,Santa Rosa,Linea 1
 67,Bayovar,Linea 1
+68,Plaza San Martin,Corredor Azul
+69,Garcilaso-Arequipa,Corredor Azul
+70,Arequipa-Javier Prado,Corredor Azul
+71,Arequipa-Canaval y Moreyra,Corredor Azul
+72,Arequipa-Angamos,Corredor Azul
+73,Angamos-Republica,Corredor Azul
+74,Angamos-Tomas Marsano,Corredor Azul
+75,Angamos-Aviacion,Corredor Azul
+76,Javier Prado-Salaverry,Corredor Rojo
+77,Javier Prado-Arequipa,Corredor Rojo
+78,Javier Prado-Republica,Corredor Rojo
+79,Javier Prado-Aviacion,Corredor Rojo
