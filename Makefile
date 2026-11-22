@@ -30,7 +30,13 @@ test: test_grafo.exe test_estructuras.exe test_warshall.exe
 	./test_estructuras.exe
 	./test_warshall.exe
 
+bench.exe: bench/bench.cpp $(GRAFO_SRC) src/warshall.cpp src/algoritmos.cpp src/algoritmos_mst.cpp src/estructuras_auxiliares.cpp $(HEADERS)
+	$(CXX) -std=c++11 -O2 -Wall -Wextra bench/bench.cpp $(GRAFO_SRC) src/warshall.cpp src/algoritmos.cpp src/algoritmos_mst.cpp src/estructuras_auxiliares.cpp -o bench.exe
+
+bench: bench.exe
+	./bench.exe
+
 clean:
-	rm -f rutas.exe test_grafo.exe test_estructuras.exe test_warshall.exe *.o
+	rm -f rutas.exe test_grafo.exe test_estructuras.exe test_warshall.exe bench.exe *.o
 
 .PHONY: all test clean

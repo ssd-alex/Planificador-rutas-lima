@@ -22,7 +22,7 @@ bool cargarRed(const char* rutaEstaciones, const char* rutaConexiones,
     // ---- estaciones: id,nombre,linea
     FILE* f = std::fopen(rutaEstaciones, "r");
     if (!f) { error(mensaje, tamMensaje, "no se pudo abrir estaciones.csv", 0); return false; }
-    std::fgets(linea, sizeof linea, f); nLinea = 1;           // encabezado
+    nLinea = 1; if (!std::fgets(linea, sizeof linea, f)) linea[0] = '\0';   // encabezado
     while (std::fgets(linea, sizeof linea, f)) {
         nLinea++;
         recortar(linea);
@@ -40,7 +40,7 @@ bool cargarRed(const char* rutaEstaciones, const char* rutaConexiones,
     // ---- conexiones: origen,destino,minutos,transbordo
     f = std::fopen(rutaConexiones, "r");
     if (!f) { error(mensaje, tamMensaje, "no se pudo abrir conexiones.csv", 0); return false; }
-    std::fgets(linea, sizeof linea, f); nLinea = 1;
+    nLinea = 1; if (!std::fgets(linea, sizeof linea, f)) linea[0] = '\0';
     while (std::fgets(linea, sizeof linea, f)) {
         nLinea++;
         recortar(linea);
